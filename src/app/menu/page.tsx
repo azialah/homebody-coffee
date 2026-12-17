@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import { business, iced, menu, slug } from "@/content";
+import { openGraph, siteUrl } from "@/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MenuCards from "@/components/MenuCards";
 
+const title = `Menu | ${business.name}, ${business.locality}`;
+const description = `Iced coffee, hot drinks, non-coffee drinks and food at ${business.name} in ${business.locality}, ${business.region}, with prices.`;
+
 export const metadata: Metadata = {
-  title: `Menu | ${business.name}, ${business.locality}`,
-  description: `Iced coffee, hot drinks, non-coffee drinks and food at ${business.name} in ${business.locality}, ${business.region}, with prices.`,
+  title,
+  description,
+  alternates: { canonical: "/menu" },
+  openGraph: { ...openGraph, url: "/menu", title, description },
 };
 
 // "₱120" → { price: "120", priceCurrency: "PHP" }; "Ask in store" has no offer.
@@ -23,7 +29,10 @@ const sections = [
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Menu",
+  "@id": `${siteUrl}/menu#menu`,
   name: `${business.name} menu`,
+  url: `${siteUrl}/menu`,
+  inLanguage: "en",
   hasMenuSection: sections.map((section) => ({
     "@type": "MenuSection",
     name: section.title,

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { business } from "@/content";
+import { home, openGraph, siteUrl } from "@/site";
 import AnchorTransitions from "@/components/AnchorTransitions";
 import ServiceWorker from "@/components/ServiceWorker";
 import PressPop from "@/components/PressPop";
@@ -20,8 +21,10 @@ const body = localFont({
 });
 
 export const metadata: Metadata = {
-  title: `${business.name} | Coffee in ${business.locality}, ${business.region}`,
-  description: `Explore our Iced Vietnamese Sea Salt Coffee and find directions to ${business.name} in ${business.locality}, ${business.region}.`,
+  metadataBase: new URL(siteUrl),
+  ...home,
+  openGraph: { ...openGraph, ...home },
+  twitter: { card: "summary_large_image" },
   applicationName: business.name,
   // iOS home-screen app: full screen, content under a translucent status bar (safe areas in globals.css).
   appleWebApp: {

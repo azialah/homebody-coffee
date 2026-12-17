@@ -1,4 +1,12 @@
 import { business, iced, menu, slug, ticker } from "@/content";
+import type { Metadata } from "next";
+import { home, openGraph, siteUrl } from "@/site";
+
+// Title and description come from the layout; only the home page claims "/".
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { ...openGraph, ...home, url: "/" },
+};
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import DrinkLink from "@/components/DrinkLink";
@@ -7,7 +15,12 @@ import Footer from "@/components/Footer";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CafeOrCoffeeShop",
+  "@id": `${siteUrl}/#cafe`,
   name: business.name,
+  url: `${siteUrl}/`,
+  image: [`${siteUrl}/og.jpg`, `${siteUrl}/images/sea-salt.webp`],
+  logo: `${siteUrl}/icons/icon-512.png`,
+  hasMenu: `${siteUrl}/menu`,
   slogan: business.tagline,
   foundingDate: business.founded,
   servesCuisine: "Coffee",

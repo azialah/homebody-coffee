@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Add once the domain is confirmed:
-# Sitemap: https://<domain>/sitemap.xml
