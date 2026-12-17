@@ -51,8 +51,8 @@ export default function Footer({ base = "" }: { base?: string }) {
         <span>
           © {new Date().getFullYear()} {business.name} · Est. {business.founded}
         </span>
-        <DevCredit />
         <a href="#top">Back to top ↑</a>
+        <DevCredit />
       </div>
     </div>
   );

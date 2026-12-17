@@ -15,9 +15,9 @@ Next.js 16 (App Router) with React 19 and strict TypeScript, built as a **static
 | `src/app/menu/page.tsx` | server | `/menu`: sticky category tabs, iced drinks as product cards, the other groups as price lists, Menu JSON-LD. No cart: the cafe does not take orders online |
 | `src/components/MenuCards.tsx` | client | iced drink cards; a card opens a `<dialog>` quick view in the drink's hero colour |
 | `src/app/story/page.tsx` | server | `/story`: the owner's quote and three chapters from `storyPage` in `content.ts`, with `StoryDrop` |
-| `src/components/StoryDrop.tsx` | client | cups and ice float until the first scroll or tap, then fall with gravity and pile up; scrolling, resizing and the pointer jiggle them. Hand-written circle physics, one rAF loop that sleeps when still or off screen; reduced motion shows the landed pile, still |
+| `src/components/StoryDrop.tsx` | client | cups and ice float, then fall on their own about 2s after the stage is first seen (or at the first scroll or tap) with gravity and pile up; scrolling, resizing and the pointer jiggle them. Hand-written circle physics, one rAF loop that sleeps when still or off screen; reduced motion shows the landed pile, still |
 | `src/app/contact/page.tsx` | server | `/contact`: WhatsApp, Instagram, Facebook and directions from `contact`/`business` in `content.ts`. No form (no server, no visitor data) |
-| `src/components/DevCredit.tsx` | client | footer "Website by" credit: one `<dialog>`, a centred pop-up above 640px and a bottom sheet at 640px and below |
+| `src/components/DevCredit.tsx` | client | footer "Built by jn." credit, a quiet mark in the bottom-right corner (the developer's mark, inline SVG). Opens one `<dialog>` with memoji (`public/dev/memoji.webp`), role, availability, links and "Let's talk";, a centred pop-up above 640px and a bottom sheet at 640px and below |
 | `src/theme.ts` | shared | saved drink theme: `localStorage` key `homebody:drink`, `applyTheme` sets `--b` on `<html>` and `theme-color`, and an inline `<head>` script applies the saved colour before first paint |
 | `src/components/Hero.tsx` | client | hero copy, cup art, iced-drink picker; picking a drink saves it and recolours the site |
 | `src/components/Header.tsx` | server | logo and nav; takes `base` (`""` on home, `"/"` elsewhere) so section links work from any page |
@@ -69,7 +69,7 @@ React Bits ships as source to copy, not as npm packages. The copies live in `src
 
 ## Installable app (PWA)
 
-- `src/app/manifest.ts`: name, `standalone` display, brand-blue theme and background, 192 and 512 icons plus a maskable 512.
+- `src/app/manifest.ts`: name, `standalone` display, brand-blue theme and background, 192 and 512 icons plus `icon-maskable-512.png` (art inside the 80% safe zone).
 - iOS: `appleWebApp` metadata (home-screen title, `black-translucent` status bar), `apple-touch-icon` 180 px, `viewport-fit=cover`. `globals.css` pads the top of the page and the bottom of the footer with the `env(safe-area-inset-*)` values.
 - The picked drink's `hero` colour becomes the site's brand colour: `--b` on `<html>` (everything that was brand blue, the story tint via `color-mix`, the open phone menu, the browser and iPhone status bar). It is saved in this browser only (`localStorage`, nothing sent) and applies on every page and later visits; the home hero opens on that drink. First visit, or storage blocked: the default blue. Every hero colour was checked at 4.5:1 or better for cream text, yellow text, and as text on cream and on its 17% tint.
 - `public/sw.js`:
@@ -79,7 +79,7 @@ React Bits ships as source to copy, not as npm packages. The copies live in `src
   - Everything else from the site: the cached copy first, refreshed in the background.
   - Other sites (Google Maps) are not touched.
   - Bump `VERSION` in the file only when the caching rules change.
-- Icons come from `scripts/icons.mjs`, which `npm run images` runs; the drawing is the story section's house-and-cup mark.
+- Icons come from `scripts/icons.mjs`, which `npm run images` runs. The source is the hmbdy app icon, `assets/icon/hmbdy.png`: the script trims its bevelled frame, fills the white rounded corners to make a full-bleed square (iOS and Android round icons themselves), and writes the browser icon (`src/app/icon.png`), the Apple touch icon, the 192/512 PWA icons and the maskable icon.
 
 ## Budget note
 
