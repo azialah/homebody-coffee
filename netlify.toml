@@ -29,8 +29,18 @@
   [headers.values]
     Cache-Control = "no-cache"
 
-# The export writes menu.html next to a menu/ folder of data files; serve the page for /menu.
+# The export writes menu.html (story.html, contact.html) next to a folder of data files; serve the page.
 [[redirects]]
   from = "/menu"
   to = "/menu.html"
+  status = 200
+
+[[redirects]]
+  from = "/story"
+  to = "/story.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
   status = 200

@@ -6,6 +6,8 @@ Code in `src/components/vendor/` comes from the projects below. Each file names 
 
 Source: https://github.com/DavidHDev/react-bits. Used as part of this website, as the license permits. The components are not sold or redistributed on their own.
 
+Local modifications (marked "Homebody change" in the files): StaggeredMenu's toggle icon is one SVG instead of two positioned lines; BlobCursor takes a `splashBase` size for its splash drops.
+
 ```
 MIT + Commons Clause License Condition v1.0
 

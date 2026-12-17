@@ -60,8 +60,8 @@ export default function MobileMenu({ items }: { items: StaggeredMenuItem[] }) {
         displaySocials={false}
         displayItemNumbering
         logoUrl="/images/wordmark.png"
-        colors={["#ffe17a", "#244ac9"]}
-        accentColor="#244ac9"
+        colors={["#ffe17a", "var(--b)"]}
+        accentColor="var(--b)"
         menuButtonColor="#fff9ed"
         changeMenuColorOnOpen={false}
         onMenuOpen={() => setInert(false)}

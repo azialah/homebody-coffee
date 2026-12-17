@@ -1,10 +1,14 @@
 * {
   box-sizing: border-box;
 }
-body {
+:root {
+  /* --b is the brand colour; it follows the visitor's saved drink (src/theme.ts). */
   --b: #244ac9;
   --y: #ffe17a;
   --c: #fff9ed;
+  background: var(--b);
+}
+body {
   margin: 0;
   background: var(--b);
   color: var(--c);
@@ -26,7 +30,8 @@ button:focus-visible {
   outline: 3px solid white;
   box-shadow: 0 0 0 6px #151529;
 }
-header,
+/* #top, not header: the mobile menu renders its own <header> that must not get these. */
+#top,
 .hero,
 article,
 footer {
@@ -36,7 +41,7 @@ footer {
   align-items: center;
   justify-content: space-between;
 }
-header {
+#top {
   height: 99px;
   border-bottom: 1px solid #ffffff45;
   position: relative;
@@ -189,7 +194,7 @@ article small:before {
   color: inherit;
 }
 .story {
-  background: #dae6ff;
+  background: color-mix(in srgb, var(--b) 17%, #fff);
 }
 .story svg {
   width: 39%;
@@ -215,7 +220,7 @@ footer {
   font-size: 14px;
 }
 @media (max-width: 900px) {
-  header {
+  #top {
     height: 74px;
   }
   .logo {
@@ -491,7 +496,7 @@ h3 {
 }
 .groups dl div {
   padding: 7px 0;
-  border-bottom: 1px solid #244ac921;
+  border-bottom: 1px solid color-mix(in srgb, var(--b) 13%, transparent);
 }
 .groups dd {
   margin: 0;
@@ -575,7 +580,7 @@ h3 {
 [data-drink] a {
   font-weight: inherit;
   text-decoration: underline;
-  text-decoration-color: #244ac955;
+  text-decoration-color: color-mix(in srgb, var(--b) 33%, transparent);
   text-underline-offset: 4px;
 }
 [data-drink] a:hover {
@@ -695,10 +700,6 @@ h3 {
     rotate: 6deg;
     scale: 1.04;
   }
-}
-/* Hero colour follows the selected drink (set by main.ts). */
-body {
-  background: var(--hero, var(--b));
 }
 footer {
   box-shadow: 0 0 0 100vmax var(--b);
@@ -1052,13 +1053,21 @@ body {
   font-stretch: 75%;
 }
 /* Menu page */
-.menu-intro {
+.menu-intro,
+.page-intro {
   width: min(87%, 1120px);
   margin: auto;
   padding: clamp(40px, 6vw, 88px) 0 clamp(32px, 4vw, 56px);
 }
-.menu-intro h1 {
+.menu-intro h1,
+.page-intro h1 {
   margin: 12px 0 0;
+}
+.page-intro p {
+  max-width: 34em;
+  margin: 18px 0 0;
+  font-size: clamp(17px, 1.5vw, 21px);
+  text-wrap: pretty;
 }
 .menu-tabs {
   position: sticky;
@@ -1069,7 +1078,7 @@ body {
   overflow-x: auto;
   padding: calc(env(safe-area-inset-top) + 12px) 6.5vw 12px;
   background: var(--c);
-  border-bottom: 1px solid #244ac921;
+  border-bottom: 1px solid color-mix(in srgb, var(--b) 13%, transparent);
   scrollbar-width: none;
 }
 .menu-tabs a {
@@ -1122,14 +1131,14 @@ body {
   font: inherit;
   cursor: pointer;
   overflow: hidden;
-  box-shadow: 0 1px 0 #244ac921;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--b) 13%, transparent);
   transition:
     transform 0.25s,
     box-shadow 0.25s;
 }
 .menu-cards button:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 30px #244ac924;
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--b) 14%, transparent);
 }
 .menu-cards strong,
 .menu-cards button > span:last-child {
@@ -1252,4 +1261,260 @@ body {
    peeks in from the right); clip looks the same and cannot scroll. */
 .mobile-menu .staggered-menu-wrapper.fixed-wrapper {
   overflow: clip;
+}
+@media (max-width: 900px) {
+  /* The mobile menu lives inside the header, so the header's stacking level decides
+     whether the open panel covers the sticky /menu tabs (z-index 4). */
+  #top {
+    z-index: 10;
+  }
+  /* Room for the floating Menu pill, so the last tab can scroll out from under it. */
+  .menu-tabs {
+    padding-right: calc(6.5vw + 120px);
+  }
+}
+
+/* /contact */
+.contact {
+  padding: clamp(40px, 6vw, 88px) 0;
+}
+.contact-list {
+  width: min(87%, 1120px);
+  margin: auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+.contact-list a {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  padding: 22px;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--b) 13%, transparent);
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+.contact-list a:hover {
+  translate: 0 -3px;
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--b) 14%, transparent);
+}
+.contact-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--b);
+  color: var(--y);
+}
+.contact-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.contact-text small {
+  justify-content: flex-start;
+}
+.contact-text small:before {
+  display: none;
+}
+.contact-text strong {
+  font-size: 18px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.contact-text span {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--b) 33%, transparent);
+}
+
+/* /story */
+.story-stage {
+  background: color-mix(in srgb, var(--b) 17%, #fff);
+  padding-bottom: 18px;
+  text-align: center;
+}
+.story-drop {
+  position: relative;
+  height: clamp(340px, 58vh, 560px);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.story-drop img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: auto;
+  user-select: none;
+  will-change: transform;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.16));
+}
+.story-hint {
+  margin: 8px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+  opacity: 0.75;
+}
+.story-chapters {
+  padding: clamp(48px, 7vw, 104px) 0;
+}
+.chapter {
+  display: block;
+  text-align: left;
+  width: min(87%, 760px);
+  padding: 0 0 clamp(40px, 5vw, 64px);
+}
+.chapter h2 {
+  font-size: clamp(36px, 4.6vw, 64px);
+}
+.chapter p {
+  margin: 18px 0 0;
+  font-size: clamp(17px, 1.4vw, 20px);
+  text-wrap: pretty;
+}
+.chapter blockquote {
+  margin-top: 22px;
+  padding-left: 20px;
+  border-left: 4px solid var(--y);
+}
+.story-cta {
+  width: min(87%, 760px);
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.story-cta .pill {
+  display: inline-flex;
+}
+.pill-line {
+  background: none;
+  border: 1.5px solid;
+}
+.story-more {
+  display: inline-block;
+  margin-top: 22px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Footer: developer credit. Pop-up above 640px, bottom sheet at 640px and below. */
+.dev-credit-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.dev-credit {
+  width: min(92vw, 460px);
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: var(--b);
+  color: var(--c);
+}
+.dev-credit::backdrop {
+  background: #151529a6;
+}
+.dev-credit-body {
+  padding: 32px;
+}
+.dev-credit-handle {
+  display: none;
+}
+.dev-credit h2 {
+  margin: 8px 0 10px;
+  color: var(--y);
+  font-size: clamp(34px, 5vw, 48px);
+}
+.dev-credit p {
+  margin: 0;
+}
+.dev-credit ul {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+.dev-credit li a {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #fff9ed1a;
+  transition: background 0.2s;
+}
+.dev-credit li a:hover {
+  background: #fff9ed33;
+}
+.dev-credit small {
+  justify-content: flex-start;
+  font-size: 11px;
+  opacity: 0.8;
+}
+.dev-credit small:before {
+  display: none;
+}
+.dev-credit li span {
+  overflow-wrap: anywhere;
+}
+.dev-credit .pill {
+  border: 0;
+  background: var(--y);
+  color: var(--b);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .dev-credit {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    border-radius: 28px 28px 0 0;
+  }
+  .dev-credit-body {
+    padding: 14px 24px calc(24px + env(safe-area-inset-bottom));
+  }
+  .dev-credit-handle {
+    display: block;
+    width: 44px;
+    height: 5px;
+    margin: 0 auto 18px;
+    border-radius: 3px;
+    background: #fff9ed59;
+  }
+  .dev-credit .pill {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dev-credit[open] {
+    animation: quick-view-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  @media (max-width: 640px) {
+    .dev-credit[open] {
+      animation: sheet-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
 }

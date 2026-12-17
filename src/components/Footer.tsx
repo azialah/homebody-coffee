@@ -4,6 +4,7 @@ import { PH } from "country-flag-icons/react/3x2";
 import { business, warmth } from "@/content";
 import CurvedLoop from "./vendor/CurvedLoop";
 import ClickSpark from "./vendor/ClickSpark";
+import DevCredit from "./DevCredit";
 
 // `base` is "" on the home page and "/" on other pages.
 export default function Footer({ base = "" }: { base?: string }) {
@@ -25,7 +26,10 @@ export default function Footer({ base = "" }: { base?: string }) {
               <a href="/menu">Our menu</a>
             </li>
             <li>
-              <a href={`${base}#story`}>Our story</a>
+              <a href="/story">Our story</a>
+            </li>
+            <li>
+              <a href="/contact">Contact</a>
             </li>
             <li>
               <a href={`${base}#visit`}>Visit us</a>
@@ -47,6 +51,7 @@ export default function Footer({ base = "" }: { base?: string }) {
         <span>
           © {new Date().getFullYear()} {business.name} · Est. {business.founded}
         </span>
+        <DevCredit />
         <a href="#top">Back to top ↑</a>
       </div>
     </div>

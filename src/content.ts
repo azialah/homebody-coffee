@@ -146,6 +146,43 @@ export const ticker = [
   "Since 2024",
 ];
 
+// Contact channels, confirmed by the developer on 2026-12-17.
+export const contact = {
+  facebook: "https://www.facebook.com/profile.php?id=61555892837273",
+  instagram: "https://www.instagram.com/homebody_cafe2024/",
+  instagramHandle: "@homebody_cafe2024",
+  whatsapp: "+63 956 362 5814",
+  whatsappUrl: "https://wa.me/639563625814",
+};
+
+// Website credit (footer).
+export const developer = {
+  name: "John Neo Lopez",
+  role: "Web developer",
+  email: "johnneomanuel@gmail.com",
+  linkedin: "https://www.linkedin.com/in/johnneomlpz/",
+  portfolio: "https://johnneo-portfolio.netlify.app/",
+};
+
+// /story page: the owner's own words (business.story) plus the chapters around them.
+export const storyPage = {
+  lead: "Homebody Cafe opened in 2024 on the Govic Highway in Castillejos, Zambales, with one simple idea: coffee that feels like a slow day at home.",
+  chapters: [
+    {
+      title: "A name that feels like home",
+      body: "The name came first. It says who we are before you even walk in: a little café for people who love coffee and love staying in, just as much as we do.",
+    },
+    {
+      title: "Made to stay a while",
+      body: "Seven iced drinks in a 16 oz cup, from a straight Americano to a Sea Salt Latte. Hot lattes for cooler mornings, ube, matcha and strawberry for the non-coffee crowd, and cookies, cheesecake and garlic bread for the table.",
+    },
+    {
+      title: "Brewed with Filipino warmth",
+      body: "Slow sips, warm hellos, and a seat that always feels like home. Come as you are, stay as long as you like, and bring your barkada.",
+    },
+  ],
+};
+
 // Footer warmth lines. Draft copy written for the site, not owner quotes: confirm with the owner before release.
 export const warmth = {
   motto: "Brewed with Filipino warmth.",

@@ -1,4 +1,4 @@
-import { business, iced, menu, slug, ticker } from "@/content";
+import { contact, business, iced, menu, slug, ticker } from "@/content";
 import type { Metadata } from "next";
 import { home, openGraph, siteUrl } from "@/site";
 
@@ -26,6 +26,8 @@ const jsonLd = {
   servesCuisine: "Coffee",
   priceRange: business.priceRange,
   hasMap: business.mapUrl,
+  telephone: contact.whatsapp.replace(/ /g, ""),
+  sameAs: [contact.facebook, contact.instagram],
   address: {
     "@type": "PostalAddress",
     streetAddress: business.street,
@@ -108,7 +110,8 @@ export default function Home() {
               <circle cx="200" cy="167" r="165" fill="#ffe17a" />
               <g
                 fill="none"
-                stroke="#244ac9"
+                stroke="currentColor"
+                style={{ color: "var(--b)" }}
                 strokeWidth="10"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -124,6 +127,9 @@ export default function Home() {
                 of home.
               </h2>
               <blockquote>“{business.story}”</blockquote>
+              <a className="story-more" href="/story">
+                Read our full story →
+              </a>
             </div>
           </article>
         </section>

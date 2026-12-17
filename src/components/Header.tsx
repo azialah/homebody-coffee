@@ -9,7 +9,8 @@ export default function Header({ base = "" }: { base?: string }) {
       </a>
       <nav>
         <a href="/menu">Our menu</a>
-        <a href={`${base}#story`}>Our story</a>
+        <a href="/story">Our story</a>
+        <a href="/contact">Contact</a>
         <a className="pill" href={`${base}#visit`}>
           Visit us ↓
         </a>
@@ -22,7 +23,8 @@ export default function Header({ base = "" }: { base?: string }) {
             link: `${base}#drinks`,
           },
           { label: "Our menu", ariaLabel: "Full menu", link: "/menu" },
-          { label: "Our story", ariaLabel: "Our story", link: `${base}#story` },
+          { label: "Our story", ariaLabel: "Our story", link: "/story" },
+          { label: "Contact", ariaLabel: "Contact", link: "/contact" },
           { label: "Visit us", ariaLabel: "Visit us", link: `${base}#visit` },
         ]}
       />

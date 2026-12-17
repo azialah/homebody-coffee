@@ -1,6 +1,6 @@
 # Architecture
 
-Next.js 16 (App Router) with React 19 and strict TypeScript, built as a **static export**. `next build` prerenders two pages (`/` and `/menu`) into `out/`. There is no server, database or form. The developer chose Next.js on 2026-12-17 (see `.work-plans/001-homebody-website/16-nextjs-rewrite.md`); it replaced the earlier Vite build.
+Next.js 16 (App Router) with React 19 and strict TypeScript, built as a **static export**. `next build` prerenders four pages (`/`, `/menu`, `/story`, `/contact`) into `out/`. There is no server, database or form. The developer chose Next.js on 2026-12-17 (see `.work-plans/001-homebody-website/16-nextjs-rewrite.md`); it replaced the earlier Vite build.
 
 ## Content
 
@@ -14,13 +14,18 @@ Next.js 16 (App Router) with React 19 and strict TypeScript, built as a **static
 | `src/app/page.tsx` | server | header, hero, wave, word strip, menu teaser (iced list and links to the full menu), story, visit, footer, JSON-LD |
 | `src/app/menu/page.tsx` | server | `/menu`: sticky category tabs, iced drinks as product cards, the other groups as price lists, Menu JSON-LD. No cart: the cafe does not take orders online |
 | `src/components/MenuCards.tsx` | client | iced drink cards; a card opens a `<dialog>` quick view in the drink's hero colour |
-| `src/components/Hero.tsx` | client | hero copy, cup art, iced-drink picker |
+| `src/app/story/page.tsx` | server | `/story`: the owner's quote and three chapters from `storyPage` in `content.ts`, with `StoryDrop` |
+| `src/components/StoryDrop.tsx` | client | cups and ice float until the first scroll or tap, then fall with gravity and pile up; scrolling, resizing and the pointer jiggle them. Hand-written circle physics, one rAF loop that sleeps when still or off screen; reduced motion shows the landed pile, still |
+| `src/app/contact/page.tsx` | server | `/contact`: WhatsApp, Instagram, Facebook and directions from `contact`/`business` in `content.ts`. No form (no server, no visitor data) |
+| `src/components/DevCredit.tsx` | client | footer "Website by" credit: one `<dialog>`, a centred pop-up above 640px and a bottom sheet at 640px and below |
+| `src/theme.ts` | shared | saved drink theme: `localStorage` key `homebody:drink`, `applyTheme` sets `--b` on `<html>` and `theme-color`, and an inline `<head>` script applies the saved colour before first paint |
+| `src/components/Hero.tsx` | client | hero copy, cup art, iced-drink picker; picking a drink saves it and recolours the site |
 | `src/components/Header.tsx` | server | logo and nav; takes `base` (`""` on home, `"/"` elsewhere) so section links work from any page |
 | `src/components/MobileMenu.tsx` | client | React Bits StaggeredMenu (GSAP) at 900px and below; closes on link tap and Escape, and its panel can't be focused while closed (`inert`) |
 | `src/components/PressPop.tsx` | client | logos and the footer flag press in and spring back on click |
 | `src/components/DrinkLink.tsx` | client | iced menu items; dispatch `homebody:drink` so the hero switches drink |
 | `src/components/AnchorTransitions.tsx` | client | header, footer and hero-button `#` links slide between sections with the View Transitions API |
-| `src/components/HeroBlob.tsx` | client | React Bits BlobCursor (three.js), portalled to `<body>` so it roams the whole viewport; loads only for a mouse with motion allowed, hidden while the hero is paused |
+| `src/components/HeroBlob.tsx` | client | React Bits BlobCursor (three.js), portalled to `<body>` so it roams the whole viewport; cursor-sized (28px) with click splashes kept at the old 90px scale (`splashBase`, a local change to the vendored file); loads only for a mouse with motion allowed, hidden while the hero is paused |
 | `src/components/Footer.tsx` | client | footer: React Bits CurvedLoop line at the top, ClickSpark on click, logo with the Explore links, Philippine flag (`country-flag-icons`, MIT) and the warmth lines from `content.ts`. No address or directions: those live in the Visit section |
 | `src/components/ServiceWorker.tsx` | client | registers `public/sw.js` in production builds |
 | `src/app/manifest.ts` | — | web app manifest (`/manifest.webmanifest`) |
@@ -66,7 +71,7 @@ React Bits ships as source to copy, not as npm packages. The copies live in `src
 
 - `src/app/manifest.ts`: name, `standalone` display, brand-blue theme and background, 192 and 512 icons plus a maskable 512.
 - iOS: `appleWebApp` metadata (home-screen title, `black-translucent` status bar), `apple-touch-icon` 180 px, `viewport-fit=cover`. `globals.css` pads the top of the page and the bottom of the footer with the `env(safe-area-inset-*)` values.
-- The `theme-color` meta follows the hero colour when the drink changes.
+- The picked drink's `hero` colour becomes the site's brand colour: `--b` on `<html>` (everything that was brand blue, the story tint via `color-mix`, the open phone menu, the browser and iPhone status bar). It is saved in this browser only (`localStorage`, nothing sent) and applies on every page and later visits; the home hero opens on that drink. First visit, or storage blocked: the default blue. Every hero colour was checked at 4.5:1 or better for cream text, yellow text, and as text on cream and on its 17% tint.
 - `public/sw.js`:
   - Precaches the page and the icons.
   - Pages: network first, falling back to the cached page offline.
@@ -90,5 +95,5 @@ Supabase, auth, email forms, checkout and any backend were ruled out in the proj
 - Each page sets its own canonical link and Open Graph URL. The 404 page has neither and is `noindex`.
 - `src/app/robots.ts` and `src/app/sitemap.ts` are generated at build time, so the sitemap line uses the real address.
 - Share image: `public/og.jpg` (1200×630), drawn by `scripts/og.mjs` from the owner's sea-salt cup photo and the wordmark. Its headline uses system fonts (Arial Black), not the site's display font.
-- JSON-LD: the home page describes the cafe (`CafeOrCoffeeShop` with `url`, `image`, `logo`, `hasMenu`); `/menu` carries the `Menu` with prices.
+- JSON-LD: the home page describes the cafe (`CafeOrCoffeeShop` with `url`, `image`, `logo`, `hasMenu`, `telephone`, `sameAs` Facebook and Instagram); `/menu` carries the `Menu` with prices.
 - `public/llms.txt` is a plain-language summary for AI crawlers, written by hand.
