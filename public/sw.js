@@ -1,6 +1,6 @@
 // Homebody Cafe service worker. Bump VERSION when this file's caching rules change;
 // hashed build files are cached as they are fetched, so a normal release needs no bump.
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE = `homebody-${VERSION}`;
 const SHELL = ["/", "/menu", "/story", "/contact", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 

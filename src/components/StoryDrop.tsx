@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-// Cups and ice float in the air until the visitor scrolls (or taps), then fall with
-// gravity and pile up. After that, scrolling, resizing and the pointer jiggle them.
+// Cups and ice float in the air for a moment after the stage comes into view (or
+// until the visitor scrolls or taps), then fall with gravity and pile up. After that, scrolling, resizing and the pointer jiggle them.
 // Hand-written circle physics: no library, one rAF loop that sleeps when still or
 // off screen. Reduced motion: the landed pile is computed once and shown still.
 
@@ -72,6 +72,11 @@ export default function StoryDrop() {
         const r = kind === "cup" ? w * 0.62 : w * 0.46;
         const prev = keep ? bodies[i] : undefined;
         const col = (i + 0.5) / imgs.length;
+        const a = prev?.a ?? ((i * 37) % 50) - 25;
+        // Half the height of the tilted piece, plus the 8px bob, so nothing starts clipped at the top.
+        const rad = (a * Math.PI) / 180;
+        const top =
+          (h * Math.abs(Math.cos(rad)) + w * Math.abs(Math.sin(rad))) / 2 + 12;
         return {
           el,
           kind,
@@ -83,10 +88,10 @@ export default function StoryDrop() {
             : r + col * (W - 2 * r),
           y: prev
             ? Math.min(prev.y, H - r)
-            : H * (0.18 + (0.22 * ((i * 7) % 5)) / 4),
+            : Math.max(top, H * (0.18 + (0.22 * ((i * 7) % 5)) / 4)),
           vx: prev?.vx ?? 0,
           vy: prev?.vy ?? 0,
-          a: prev?.a ?? ((i * 37) % 50) - 25,
+          a,
           va: prev?.va ?? 0,
           phase: i * 1.7,
         };
@@ -249,8 +254,11 @@ export default function StoryDrop() {
       wake();
     };
 
+    // Gravity takes over on its own a moment after the stage is first seen.
+    let timer = 0;
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible && !timer) timer = window.setTimeout(drop, 2200);
       if (visible) wake();
     });
     io.observe(box);
@@ -261,6 +269,7 @@ export default function StoryDrop() {
     box.addEventListener("pointerdown", drop);
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(timer);
       io.disconnect();
       ro.disconnect();
       removeEventListener("scroll", onScroll);

@@ -158,10 +158,13 @@ export const contact = {
 // Website credit (footer).
 export const developer = {
   name: "John Neo Lopez",
-  role: "Web developer",
+  role: "AI Native Full Stack Developer",
+  based: "Subic Bay, PH",
+  availability: "Open for part-time projects, short or long term.",
   email: "johnneomanuel@gmail.com",
   linkedin: "https://www.linkedin.com/in/johnneomlpz/",
   portfolio: "https://johnneo-portfolio.netlify.app/",
+  contact: "https://johnneo-portfolio.netlify.app/contact",
 };
 
 // /story page: the owner's own words (business.story) plus the chapters around them.

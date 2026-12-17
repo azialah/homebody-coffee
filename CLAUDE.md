@@ -31,7 +31,7 @@ npm ci                 # install (Node 24, lockfile committed)
 npm run dev            # Next.js dev server (http://localhost:3000)
 npm run build          # type-check + static export into out/
 npm run preview        # serve out/ on http://localhost:4173
-npm run images         # regenerate public/images/* and public/icons/* (needs sharp)
+npm run images         # regenerate public/images/*, public/icons/* (from assets/icon/hmbdy.png) and og.jpg (needs sharp)
 npx prettier --check src next.config.ts   # formatting check
 ```
 

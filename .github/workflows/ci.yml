@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           for f in index.html menu.html story.html contact.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml llms.txt og.jpg \
-                   icons/icon-192.png icons/icon-512.png icons/apple-touch-icon.png images/wordmark.png; do
+                   icons/icon-192.png icons/icon-512.png icons/icon-maskable-512.png icons/apple-touch-icon.png favicon.ico images/wordmark.png; do
             test -s "out/$f" || { echo "::error::missing out/$f"; exit 1; }
           done
           test -n "$(ls out/licenses)" || { echo "::error::font licenses missing from out/licenses"; exit 1; }

@@ -31,7 +31,6 @@ export default function StoryPage() {
         </div>
         <section className="story-stage">
           <StoryDrop />
-          <p className="story-hint">Scroll, and watch them land.</p>
         </section>
         <section className="story-chapters">
           <article className="chapter">
