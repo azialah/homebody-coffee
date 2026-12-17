@@ -1,0 +1,59 @@
+# Validation gate: formatting, type-check + static build, and the files a release needs.
+# Deploys are left to Vercel's Git integration; mark this check as a Vercel
+# Deployment Check so production waits for it (see docs/deployment.md).
+name: CI
+
+on:
+  push:
+    branches: [staging, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Formatting
+        run: npx prettier --check src next.config.ts
+
+      - name: Type-check and build
+        run: npm run build
+
+      - name: Check the static export
+        run: |
+          set -euo pipefail
+          for f in index.html menu.html 404.html manifest.webmanifest sw.js robots.txt llms.txt \
+                   icons/icon-192.png icons/icon-512.png icons/apple-touch-icon.png images/wordmark.png; do
+            test -s "out/$f" || { echo "::error::missing out/$f"; exit 1; }
+          done
+          test -n "$(ls out/licenses)" || { echo "::error::font licenses missing from out/licenses"; exit 1; }
+          # Planning material must never ship.
+          for d in mockups .work-plans .dev-updates assets; do
+            test ! -e "out/$d" || { echo "::error::out/$d must not be published"; exit 1; }
+          done
+          # Both pages carry their structured data.
+          grep -q '"@type":"CafeOrCoffeeShop"' out/index.html || { echo "::error::home JSON-LD missing"; exit 1; }
+          grep -q '"@type":"Menu"' out/menu.html || { echo "::error::menu JSON-LD missing"; exit 1; }
+          node -e 'JSON.parse(require("fs").readFileSync("out/manifest.webmanifest","utf8"))'
+          echo "Static export OK"
