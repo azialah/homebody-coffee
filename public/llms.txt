@@ -1,0 +1,12 @@
+# Homebody Cafe
+
+> Homebody Cafe is a coffee shop in Castillejos, Zambales, Philippines, established in 2024. Good coffee. Slow days. "Homebody" is the logo printed on its cups.
+
+- Address: 215 Purok 5 Govic Highway, Brgy. Magsaysay, Castillejos, Zambales, Philippines
+- Directions: https://maps.app.goo.gl/fow1j2CJYFEoGMhD9?g_st=ic
+- Serves: iced and hot coffee, non-coffee lattes, cookies, cheesecake, garlic bread and fries
+- Full menu with current prices: /menu (iced drinks and a short list also on the homepage, /#menu)
+
+## Story
+
+The owner named it Homebody because they are a homebody who loves coffee, and wanted a name that feels personal.

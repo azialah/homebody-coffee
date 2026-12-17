@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# Local-only: planning notes, mockups, owner originals and agent handoff.
+# The repository is public; these stay on the developer's machine.
+.work-plans/
+.dev-updates/
+mockups/
+assets/original/
+CODEX-HANDOFF.md
