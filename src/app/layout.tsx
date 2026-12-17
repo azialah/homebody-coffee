@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { business } from "@/content";
 import { home, openGraph, siteUrl } from "@/site";
+import { themeScript } from "@/theme";
 import AnchorTransitions from "@/components/AnchorTransitions";
 import ServiceWorker from "@/components/ServiceWorker";
 import PressPop from "@/components/PressPop";
@@ -49,7 +50,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         {children}
         <AnchorTransitions />

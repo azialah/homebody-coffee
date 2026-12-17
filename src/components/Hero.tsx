@@ -10,6 +10,7 @@ import {
 } from "react";
 import { business, featured, iced } from "@/content";
 import HeroBlob from "./HeroBlob";
+import { applyTheme, saveDrink, savedDrinkIndex } from "@/theme";
 
 const start = iced.findIndex((d) => d.id === featured);
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -109,20 +110,18 @@ export default function Hero() {
     });
   }, [loaded]);
 
-  // Commits the hero colour to the page and to the browser/PWA theme colour.
-  const setHero = (color: string) => {
-    document.body.style.setProperty("--hero", color);
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", color);
-  };
+  // Commits the drink colour to the whole site (see src/theme.ts).
+  const setHero = applyTheme;
 
-  // New hero colour grows out of the cup as a morphing blob, then commits to --hero.
+  // New colour grows out of the cup as a morphing blob, then commits to the whole site.
   const painted = useRef(iced[start].hero);
   useEffect(() => {
     const color = drink.hero;
-    if (color === painted.current) return;
+    // Skip a stale run from the render before a restored drink took effect.
+    if (iced[wanted.current].hero !== color || color === painted.current)
+      return;
     painted.current = color;
+    saveDrink(drink.id);
     if (stillRef.current) {
       setHero(color);
       return;
@@ -172,6 +171,7 @@ export default function Hero() {
   // Props pop in when they change.
   const shownProps = useRef(iced[start].props.join());
   useEffect(() => {
+    if (iced[wanted.current].props !== drink.props) return;
     if (drink.props.join() === shownProps.current) return;
     const before = shownProps.current.split(",");
     shownProps.current = drink.props.join();
@@ -184,6 +184,17 @@ export default function Hero() {
         );
     });
   }, [drink.props]);
+
+  // Returning visitors see the drink they last picked; <head> already applied its colour.
+  useLayoutEffect(() => {
+    const saved = savedDrinkIndex();
+    if (saved < 0 || saved === start) return;
+    wanted.current = saved;
+    painted.current = iced[saved].hero;
+    shownProps.current = iced[saved].props.join();
+    setLoaded((l) => (l.includes(saved) ? l : [...l, saved]));
+    setSelected(saved);
+  }, []);
 
   // Pointer parallax and swipe.
   const swipeStart = useRef<PointerEvent | null>(null);
@@ -466,22 +477,37 @@ function PropSymbols() {
 
 function Badge() {
   return (
-    <svg className="badge" aria-hidden="true" viewBox="0 0 150 150">
+    <svg
+      className="badge"
+      aria-hidden="true"
+      viewBox="0 0 150 150"
+      style={{ color: "var(--b)" }}
+    >
       <circle
         cx="75"
         cy="75"
         r="71"
         fill="#fff9ed"
-        stroke="#244ac9"
+        stroke="currentColor"
         strokeWidth="3"
       />
       <path id="round" d="M75 21a54 54 0 1 1-.1 0" fill="none" />
-      <text fill="#244ac9" fontFamily="Arial" fontWeight="bold" fontSize="14">
+      <text
+        fill="currentColor"
+        fontFamily="Arial"
+        fontWeight="bold"
+        fontSize="14"
+      >
         <textPath href="#round" textLength="338">
           SLOW DAYS ✳ GOOD COFFEE ✳
         </textPath>
       </text>
-      <g fill="none" stroke="#244ac9" strokeWidth="5" strokeLinecap="round">
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="5"
+        strokeLinecap="round"
+      >
         <path d="M48 62h48v15a24 22 0 0 1-48 0Zm49 3q23-4 13 13-5 6-14 6M46 104h60M64 53q-8-5 0-11m16 11q-8-5 0-11" />
         <path strokeWidth="3" d="M63 73v3m17-3v3m-15 7q6 8 13 0" />
       </g>

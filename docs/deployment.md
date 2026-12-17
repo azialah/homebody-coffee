@@ -25,7 +25,7 @@ The site is a Next.js static export: `out/` is plain HTML, CSS and JS. It is git
 | Headers on `/*` | `nosniff`, referrer policy, `SAMEORIGIN` framing, camera/mic/location off | basic hardening |
 | `/_next/static/*` | `Cache-Control: public, max-age=31536000, immutable` | file names are content hashes |
 | `/sw.js` | `Cache-Control: no-cache` | installed apps pick up updates |
-| Rewrite `/menu` → `/menu.html` (200) | | the export also writes a `menu/` data folder, so the page is mapped explicitly |
+| Rewrite `/menu`, `/story`, `/contact` → `<page>.html` (200) | | the export also writes a data folder per page, so each page is mapped explicitly |
 
 Everything else keeps Netlify's default caching: the CDN holds files until the next deploy and browsers revalidate, which is right for HTML, the manifest and images with fixed names. `out/404.html` is picked up as the custom 404 page.
 
@@ -72,7 +72,7 @@ From `.work-plans/001-homebody-website/` (09, 10, 11, 14):
 - [ ] Domain confirmed and added in Netlify, then redeploy (canonical, sitemap, Open Graph and JSON-LD URLs follow `URL` automatically)
 - [ ] Owner confirms hours and phone before they go into the JSON-LD or `public/llms.txt`
 - [ ] Font licenses present in `out/licenses/`
-- [ ] On the first deploy, check `/sw.js` returns `Cache-Control: no-cache`, `/menu` loads the menu page, an unknown path shows the 404 page, and the site is on HTTPS (service workers need it)
+- [ ] On the first deploy, check `/sw.js` returns `Cache-Control: no-cache`, `/menu`, `/story` and `/contact` load their pages, an unknown path shows the 404 page, and the site is on HTTPS (service workers need it)
 - [ ] Share the URL in Messenger or Facebook's Sharing Debugger to check the share card
 - [ ] Install test on a real iPhone (Safari → Share → Add to Home Screen) and Android (Chrome install prompt)
 - [ ] Font payload (about 159 KB) reviewed against the 150 KB target

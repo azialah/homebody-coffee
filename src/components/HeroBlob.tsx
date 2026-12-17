@@ -31,7 +31,13 @@ export default function HeroBlob({
   if (!allowed || paused) return null;
   return createPortal(
     <div className="blob-layer" aria-hidden="true">
-      <BlobCursor material="jelly" color={color} size={90} hideCursor={false} />
+      <BlobCursor
+        material="jelly"
+        color={color}
+        size={28}
+        splashBase={90}
+        hideCursor={false}
+      />
     </div>,
     document.body,
   );

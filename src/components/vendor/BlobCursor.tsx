@@ -32,6 +32,8 @@ export interface BlobCursorProps {
   splashSpeed?: number;
   splashSize?: number;
   splashGravity?: number;
+  /** Homebody change: blob size the splash drops are measured from (defaults to size). */
+  splashBase?: number;
   regrow?: number;
   shine?: number;
   shadow?: boolean;
@@ -59,6 +61,7 @@ interface Settings {
   splashSpeed: number;
   splashSize: number;
   splashGravity: number;
+  splashBase: number;
   regrow: number;
   shine: number;
   shadow: boolean;
@@ -250,6 +253,7 @@ const BlobCursor = ({
   splashSpeed = 0.5,
   splashSize = 0.5,
   splashGravity = 0,
+  splashBase,
   regrow = 0.5,
   shine = 1,
   shadow = false,
@@ -280,6 +284,7 @@ const BlobCursor = ({
     splashSpeed: clamp(splashSpeed, 0, 1),
     splashSize: clamp(splashSize, 0, 1),
     splashGravity: clamp(splashGravity, 0, 1),
+    splashBase: clamp(splashBase ?? size, 12, 400),
     regrow: clamp(regrow, 0, 1),
     shine: clamp(shine, 0, 1),
     shadow,
@@ -581,7 +586,7 @@ const BlobCursor = ({
         const grain = Math.random();
         const pace =
           speed * mix(1.3, 0.75, grain) * mix(0.85, 1.15, Math.random());
-        const r = (s.size / 2) * size * mix(0.65, 1.3, grain);
+        const r = (s.splashBase / 2) * size * mix(0.65, 1.3, grain);
         const vx = Math.cos(angle) * pace + anchor.vx * 0.4;
         const vy = Math.sin(angle) * pace + anchor.vy * 0.4;
         lost += Math.pow(r / (s.size / 2), 3);

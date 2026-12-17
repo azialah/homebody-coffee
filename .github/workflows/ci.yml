@@ -43,7 +43,7 @@ jobs:
       - name: Check the static export
         run: |
           set -euo pipefail
-          for f in index.html menu.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml llms.txt og.jpg \
+          for f in index.html menu.html story.html contact.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml llms.txt og.jpg \
                    icons/icon-192.png icons/icon-512.png icons/apple-touch-icon.png images/wordmark.png; do
             test -s "out/$f" || { echo "::error::missing out/$f"; exit 1; }
           done
@@ -56,9 +56,12 @@ jobs:
           grep -q '"@type":"CafeOrCoffeeShop"' out/index.html || { echo "::error::home JSON-LD missing"; exit 1; }
           grep -q '"@type":"Menu"' out/menu.html || { echo "::error::menu JSON-LD missing"; exit 1; }
           node -e 'JSON.parse(require("fs").readFileSync("out/manifest.webmanifest","utf8"))'
-          # SEO: both pages name their canonical URL, robots points at the sitemap.
+          # SEO: every page names its canonical URL and is in the sitemap, robots points at the sitemap.
           grep -q 'rel="canonical"' out/index.html || { echo "::error::home canonical missing"; exit 1; }
-          grep -q 'rel="canonical"' out/menu.html || { echo "::error::menu canonical missing"; exit 1; }
+          for p in menu story contact; do
+            grep -q 'rel="canonical"' "out/$p.html" || { echo "::error::$p canonical missing"; exit 1; }
+            grep -q "/$p</loc>" out/sitemap.xml || { echo "::error::$p missing from sitemap"; exit 1; }
+          done
           grep -q '^Sitemap: ' out/robots.txt || { echo "::error::robots.txt has no Sitemap line"; exit 1; }
           python3 -c 'import tomllib; tomllib.load(open("netlify.toml", "rb"))'
           echo "Static export OK"
