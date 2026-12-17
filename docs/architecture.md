@@ -83,3 +83,12 @@ The 30 KB JS target in `.work-plans` 13 was set for the Vite build. React and Ne
 ## Not in scope
 
 Supabase, auth, email forms, checkout and any backend were ruled out in the project brief.
+
+## SEO
+
+- `src/site.ts` holds the site URL (Netlify's `URL` at build time), the shared Open Graph settings and the home title and description.
+- Each page sets its own canonical link and Open Graph URL. The 404 page has neither and is `noindex`.
+- `src/app/robots.ts` and `src/app/sitemap.ts` are generated at build time, so the sitemap line uses the real address.
+- Share image: `public/og.jpg` (1200×630), drawn by `scripts/og.mjs` from the owner's sea-salt cup photo and the wordmark. Its headline uses system fonts (Arial Black), not the site's display font.
+- JSON-LD: the home page describes the cafe (`CafeOrCoffeeShop` with `url`, `image`, `logo`, `hasMenu`); `/menu` carries the `Menu` with prices.
+- `public/llms.txt` is a plain-language summary for AI crawlers, written by hand.

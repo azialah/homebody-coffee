@@ -1,17 +1,46 @@
 # Deployment
 
-**Status: not deployed.** Local preview only. Hosting provider, domain and release date are pending owner confirmation.
+**Status: not deployed.** Host: **Netlify** (developer's decision, 2026-12-17). Domain and release date are pending owner confirmation.
 
 ## Build
 
 ```bash
 npm ci
-npm run images   # only if assets/ or scripts/images.mjs changed
+npm run images   # only if assets/ or the image scripts changed (scripts/og.mjs alone: node scripts/og.mjs)
 npm run build    # → out/
 npm run preview  # serve out/ on http://localhost:4173
 ```
 
-The site is a Next.js static export: `out/` is plain HTML, CSS and JS and can go on any static host (Vercel, Netlify, Cloudflare Pages, GitHub Pages). It is gitignored; build it in CI or at deploy time. Moving to a Next server host would allow image optimisation and server features, but is a separate decision.
+The site is a Next.js static export: `out/` is plain HTML, CSS and JS. It is gitignored; Netlify builds it at deploy time.
+
+## Netlify
+
+`netlify.toml` holds the whole setup ([file-based configuration](https://docs.netlify.com/build/configure-builds/file-based-configuration/)):
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| Build command | `npm run build` | type-checks and exports `out/` |
+| Publish directory | `out` | the static export |
+| `NODE_VERSION` | `24` | matches CI and local |
+| Headers on `/*` | `nosniff`, referrer policy, `SAMEORIGIN` framing, camera/mic/location off | basic hardening |
+| `/_next/static/*` | `Cache-Control: public, max-age=31536000, immutable` | file names are content hashes |
+| `/sw.js` | `Cache-Control: no-cache` | installed apps pick up updates |
+| Rewrite `/menu` → `/menu.html` (200) | | the export also writes a `menu/` data folder, so the page is mapped explicitly |
+
+Everything else keeps Netlify's default caching: the CDN holds files until the next deploy and browsers revalidate, which is right for HTML, the manifest and images with fixed names. `out/404.html` is picked up as the custom 404 page.
+
+**Site URL.** Netlify sets `URL` during the build to the site's main address: the custom domain once added, otherwise the `*.netlify.app` subdomain. `src/site.ts` reads it for canonical links, Open Graph URLs, `sitemap.xml`, `robots.txt` and the JSON-LD. After adding a custom domain, **redeploy** so those links change. Builds outside Netlify (local, CI) use `http://localhost:4173`.
+
+**Deploy previews** get `X-Robots-Tag: noindex` from Netlify, and their canonical links point at the main URL, so previews don't compete with the live site in search.
+
+**Next.js adapter.** Netlify's Next.js support (the OpenNext adapter) is meant for server features; this site uses none. Check the first deploy's log: the publish directory must be `out` and no functions should be created. Netlify's docs don't cover `output: "export"` explicitly.
+
+One-time setup (needs the developer's approval, like any deploy):
+
+1. Netlify → Add new site → Import from GitHub → `azialah/homebody-coffee`. The production branch is `main`; build settings come from `netlify.toml`.
+2. Optionally enable branch deploys for `staging` to get a preview URL for owner review.
+3. Add the custom domain when the owner confirms one, turn on HTTPS (Netlify provisions the certificate), then trigger a redeploy.
+4. Submit `https://<domain>/sitemap.xml` in Google Search Console, and link the site from the cafe's Google Business Profile.
 
 ## CI gate (GitHub Actions)
 
@@ -20,18 +49,14 @@ The site is a Next.js static export: `out/` is plain HTML, CSS and JS and can go
 1. `npm ci` on Node 24.
 2. Prettier check.
 3. `npm run build`, which type-checks and exports `out/`.
-4. Checks the export: both pages, manifest, service worker, robots and llms files, icons, font licenses and both JSON-LD blocks are present, and no planning folders (`mockups`, `.work-plans`, `.dev-updates`, `assets`) are in it.
+4. Checks the export: both pages, manifest, service worker, robots, sitemap and llms files, the share image, icons, font licenses, both JSON-LD blocks and both canonical links are present, robots names the sitemap, `netlify.toml` parses, and no planning folders (`mockups`, `.work-plans`, `.dev-updates`, `assets`) are in it.
 
 It deploys nothing and needs no secrets. The repository is public, so GitHub Free gives unlimited Actions minutes and allows required checks. Newer pushes cancel older runs.
 
 Once the repo is pushed, set up once by hand:
 
 - **GitHub:** Settings → Rules → Rulesets → new branch ruleset for `main`: require a pull request and the `validate` status check.
-- **Vercel** (if chosen; following Vercel's CI guidance, the Git integration does the builds):
-  - Import the repo; the framework is Next.js, the build command `npm run build`, and the static export is detected.
-  - Then Project Settings → Deployment Checks: add the GitHub check `validate`, so a production deployment is only promoted after CI passes.
-  - Vercel's Hobby plan is for non-commercial use; a cafe's site needs Pro, or another host.
-- **Service worker headers:** on Vercel, add a `vercel.json` header rule giving `/sw.js` the value `Cache-Control: no-cache` (other hosts have their own header config).
+- Netlify deploys every push to `main` on its own, so the ruleset above is the gate: only code that passed `validate` reaches `main`.
 
 ## Branches
 
@@ -43,11 +68,12 @@ Once the repo is pushed, set up once by hand:
 From `.work-plans/001-homebody-website/` (09, 10, 11, 14):
 
 - [ ] Owner approves imagery (including the AI concept drinks), description, map pin, hours and contact details
-- [ ] Commercial hosting terms verified (Vercel's eligibility was never confirmed; consider alternatives)
-- [ ] Domain confirmed, then add canonical URL, `sitemap.xml` (and its line in `public/robots.txt`), Open Graph tags, and `url`/`image` in the JSON-LD
+- [ ] Netlify plan chosen: check the plan's terms for a business site and its bandwidth and build limits
+- [ ] Domain confirmed and added in Netlify, then redeploy (canonical, sitemap, Open Graph and JSON-LD URLs follow `URL` automatically)
 - [ ] Owner confirms hours and phone before they go into the JSON-LD or `public/llms.txt`
 - [ ] Font licenses present in `out/licenses/`
-- [ ] Host serves `/sw.js` with `Cache-Control: no-cache` (so app updates reach installed users) and the site over HTTPS (service workers need it)
+- [ ] On the first deploy, check `/sw.js` returns `Cache-Control: no-cache`, `/menu` loads the menu page, an unknown path shows the 404 page, and the site is on HTTPS (service workers need it)
+- [ ] Share the URL in Messenger or Facebook's Sharing Debugger to check the share card
 - [ ] Install test on a real iPhone (Safari → Share → Add to Home Screen) and Android (Chrome install prompt)
 - [ ] Font payload (about 159 KB) reviewed against the 150 KB target
 - [ ] Preview deployment and client sign-off before production

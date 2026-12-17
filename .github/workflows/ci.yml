@@ -1,6 +1,6 @@
 # Validation gate: formatting, type-check + static build, and the files a release needs.
-# Deploys are left to Vercel's Git integration; mark this check as a Vercel
-# Deployment Check so production waits for it (see docs/deployment.md).
+# Netlify builds and deploys from Git (netlify.toml); require this check on main so
+# only passing code reaches the production branch (see docs/deployment.md).
 name: CI
 
 on:
@@ -43,7 +43,7 @@ jobs:
       - name: Check the static export
         run: |
           set -euo pipefail
-          for f in index.html menu.html 404.html manifest.webmanifest sw.js robots.txt llms.txt \
+          for f in index.html menu.html 404.html manifest.webmanifest sw.js robots.txt sitemap.xml llms.txt og.jpg \
                    icons/icon-192.png icons/icon-512.png icons/apple-touch-icon.png images/wordmark.png; do
             test -s "out/$f" || { echo "::error::missing out/$f"; exit 1; }
           done
@@ -56,4 +56,9 @@ jobs:
           grep -q '"@type":"CafeOrCoffeeShop"' out/index.html || { echo "::error::home JSON-LD missing"; exit 1; }
           grep -q '"@type":"Menu"' out/menu.html || { echo "::error::menu JSON-LD missing"; exit 1; }
           node -e 'JSON.parse(require("fs").readFileSync("out/manifest.webmanifest","utf8"))'
+          # SEO: both pages name their canonical URL, robots points at the sitemap.
+          grep -q 'rel="canonical"' out/index.html || { echo "::error::home canonical missing"; exit 1; }
+          grep -q 'rel="canonical"' out/menu.html || { echo "::error::menu canonical missing"; exit 1; }
+          grep -q '^Sitemap: ' out/robots.txt || { echo "::error::robots.txt has no Sitemap line"; exit 1; }
+          python3 -c 'import tomllib; tomllib.load(open("netlify.toml", "rb"))'
           echo "Static export OK"

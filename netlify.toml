@@ -1,0 +1,36 @@
+# Netlify: build the static export and publish out/.
+# Docs: https://docs.netlify.com/build/configure-builds/file-based-configuration/
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "24"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Every page and file.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Hashed build files never change under the same name: let browsers keep them.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The service worker must be re-checked on every visit so updates reach installed apps.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# The export writes menu.html next to a menu/ folder of data files; serve the page for /menu.
+[[redirects]]
+  from = "/menu"
+  to = "/menu.html"
+  status = 200
