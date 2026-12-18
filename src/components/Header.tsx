@@ -4,7 +4,7 @@ import MobileMenu from "./MobileMenu";
 export default function Header({ base = "" }: { base?: string }) {
   return (
     <header id="top">
-      <a href={base || "#top"} className="logo">
+      <a href="/" className="logo">
         <img src="/images/wordmark.png" alt="Homebody Cafe" />
       </a>
       <nav>
