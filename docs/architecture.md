@@ -24,7 +24,7 @@ Next.js 16 (App Router) with React 19 and strict TypeScript, built as a **static
 | `src/components/MobileMenu.tsx` | client | React Bits StaggeredMenu (GSAP) at 900px and below; closes on link tap and Escape, and its panel can't be focused while closed (`inert`) |
 | `src/components/PressPop.tsx` | client | logos and the footer flag press in and spring back on click |
 | `src/components/DrinkLink.tsx` | client | iced menu items; dispatch `homebody:drink` so the hero switches drink |
-| `src/components/AnchorTransitions.tsx` | client | header, footer and hero-button `#` links slide between sections with the View Transitions API |
+| `src/components/AnchorTransitions.tsx` | client | header, footer and hero-button `#` links slide between sections with the View Transitions API. The header logo (on the home page) and the footer's Back to top scroll to the top without reloading and leave the address clean (`/` or the page path, no `#top`) |
 | `src/components/HeroBlob.tsx` | client | React Bits BlobCursor (three.js), portalled to `<body>` so it roams the whole viewport; cursor-sized (28px) with click splashes kept at the old 90px scale (`splashBase`, a local change to the vendored file); loads only for a mouse with motion allowed, hidden while the hero is paused |
 | `src/components/Footer.tsx` | client | footer: React Bits CurvedLoop line at the top, ClickSpark on click, logo with the Explore links, Philippine flag (`country-flag-icons`, MIT) and the warmth lines from `content.ts`. No address or directions: those live in the Visit section |
 | `src/components/ServiceWorker.tsx` | client | registers `public/sw.js` in production builds |
